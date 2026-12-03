@@ -75,10 +75,17 @@
 
   .trek{background:var(--zacht);text-align:center;overflow:hidden}
   .trek p{max-width:34em;margin:0 auto}
-  .mk{--W:min(340px,78vw);--w:min(190px,40vw);display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:24px;width:100%}
+  /* Telefoonbreedte, ook op desktop: de tool staat in een smalle kolom, de waaier loopt aan de randen weg. */
+  .mk{--W:min(300px,76vw);--w:min(170px,42vw);display:flex;flex-direction:column;align-items:center;gap:24px;
+    width:100%;max-width:460px;margin:24px auto 0}
   .mk [hidden]{display:none!important}
   /* De tafel: een waaier kaartruggen die zachtjes beweegt. Tik er één aan: die schuift naar het midden en draait om. */
-  .mk-tafel{position:relative;width:100%;height:calc(var(--W) * 1.25 + 40px)}
+  .mk-tafel{position:relative;width:100%;height:calc(var(--W) * 1.25 + 40px);overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .mk.gekozen .mk-tafel{-webkit-mask-image:none;mask-image:none}
+  /* Desktop: de waaier mag buiten de smalle kolom vallen, zodat je alle kaarten heel ziet. */
+  @media (min-width:860px){ .mk-tafel{overflow:visible;-webkit-mask-image:none;mask-image:none} }
   .mk-plek{appearance:none;border:0;padding:0;background:none;cursor:pointer;position:absolute;left:50%;top:50%;
     width:var(--w);height:calc(var(--w) * 1.25);
     transform:translate(-50%,-50%) translate(calc(var(--x) * 100%),calc(var(--y) * 100%)) rotate(var(--r))}
@@ -90,7 +97,7 @@
   .mk.gekozen .mk-val{opacity:0;transform:translateY(40px) scale(.92)}
   .mk-plek.weg{visibility:hidden}
   .mk-drijf{display:block;width:100%;height:100%;animation:mkDrijf 5.5s ease-in-out infinite alternate;animation-delay:var(--d)}
-  @keyframes mkDrijf{from{transform:translate(-12px,4px) rotate(-1.5deg)}to{transform:translate(12px,-6px) rotate(1.5deg)}}
+  @keyframes mkDrijf{from{transform:translate(-18px,4px) rotate(-2deg)}to{transform:translate(18px,-6px) rotate(2deg)}}
   .mk-drijf img{width:100%;height:100%;display:block;border-radius:12px;box-shadow:0 16px 30px -16px rgba(36,20,28,.55)}
 
   .mk-kaart{appearance:none;border:0;padding:0;background:none;cursor:pointer;position:absolute;left:50%;top:50%;
