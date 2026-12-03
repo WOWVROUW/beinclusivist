@@ -73,18 +73,36 @@
   .ringen li span{font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase}
   .ringen li small{font-size:15px;opacity:.9}
 
-  .trek{background:var(--zacht);text-align:center}
+  .trek{background:var(--zacht);text-align:center;overflow:hidden}
   .trek p{max-width:34em;margin:0 auto}
-  .mk{display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:32px}
+  .mk{--W:min(340px,78vw);--w:min(190px,40vw);display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:24px;width:100%}
   .mk [hidden]{display:none!important}
-  .mk-kaart{appearance:none;border:0;padding:0;background:none;cursor:pointer;width:min(340px,80vw);aspect-ratio:1080/1350;perspective:1600px}
+  /* De tafel: een waaier kaartruggen die zachtjes beweegt. Tik er één aan: die schuift naar het midden en draait om. */
+  .mk-tafel{position:relative;width:100%;height:calc(var(--W) * 1.25 + 40px)}
+  .mk-plek{appearance:none;border:0;padding:0;background:none;cursor:pointer;position:absolute;left:50%;top:50%;
+    width:var(--w);height:calc(var(--w) * 1.25);
+    transform:translate(-50%,-50%) translate(calc(var(--x) * 100%),calc(var(--y) * 100%)) rotate(var(--r))}
+  .mk-plek:focus-visible{outline:none}
+  .mk-plek:focus-visible .mk-val{outline:3px solid var(--aubergine);outline-offset:6px;border-radius:14px}
+  .mk-val{display:block;width:100%;height:100%;transition:transform .5s ease,opacity .4s ease}
+  .mk-plek:hover .mk-val{transform:translateY(-10px)}
+  .mk.gekozen .mk-plek{pointer-events:none}
+  .mk.gekozen .mk-val{opacity:0;transform:translateY(40px) scale(.92)}
+  .mk-plek.weg{visibility:hidden}
+  .mk-drijf{display:block;width:100%;height:100%;animation:mkDrijf 5.5s ease-in-out infinite alternate;animation-delay:var(--d)}
+  @keyframes mkDrijf{from{transform:translate(-12px,4px) rotate(-1.5deg)}to{transform:translate(12px,-6px) rotate(1.5deg)}}
+  .mk-drijf img{width:100%;height:100%;display:block;border-radius:12px;box-shadow:0 16px 30px -16px rgba(36,20,28,.55)}
+
+  .mk-kaart{appearance:none;border:0;padding:0;background:none;cursor:pointer;position:absolute;left:50%;top:50%;
+    width:var(--W);height:calc(var(--W) * 1.25);margin:calc(var(--W) * -.625) 0 0 calc(var(--W) * -.5);perspective:1600px;
+    visibility:hidden;transition:opacity .3s ease;z-index:20}
+  .mk.gekozen .mk-kaart{visibility:visible}
+  .mk-kaart.uit{opacity:0}
   .mk-kaart:focus-visible{outline:3px solid var(--aubergine);outline-offset:8px;border-radius:20px}
   .mk-binnen{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
     transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-  .mk:not(.open) .mk-kaart:hover .mk-binnen{transform:translateY(-6px) rotate(-1.5deg)}
   .mk.open .mk-binnen{transform:rotateY(180deg)}
-  .mk.schud .mk-binnen{animation:mkSchud .14s ease-in-out 4 alternate}
-  @keyframes mkSchud{from{transform:rotate(-3deg) translateX(-6px)}to{transform:rotate(3deg) translateX(6px)}}
+  .mk-uitleg{font-weight:600}
   .mk-zijde{position:absolute;inset:0;display:block;border-radius:16px;overflow:hidden;backface-visibility:hidden;
     -webkit-backface-visibility:hidden;box-shadow:0 22px 44px -20px rgba(36,20,28,.55)}
   .mk-zijde img{width:100%;height:100%;object-fit:cover;display:block}
@@ -99,7 +117,7 @@
     box-shadow:0 6px 14px -8px rgba(36,20,28,.6)}
   .mk-minis button[aria-current="true"]{outline:3px solid var(--aubergine);outline-offset:3px}
   .mk-minis img{width:100%;display:block}
-  @media (prefers-reduced-motion:reduce){ .mk-binnen{transition:none} .mk.schud .mk-binnen{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .mk-binnen,.mk-val{transition:none} .mk-drijf{animation:none} }
 
   .aanmelden{background:var(--aubergine);color:var(--wit);text-align:center}
   .aanmelden p{max-width:34em;margin:0 auto;font-size:20px}
@@ -181,16 +199,17 @@
   <section class="trek" id="trek" aria-labelledby="trek-titel">
     <div class="wrap">
       <h2 id="trek-titel">Trek een kaart</h2>
-      <p>Klik op het deck. Je trekt een kaart uit de kaarten die tot nu toe verschenen zijn.</p>
+      <p>Tik op een kaart. Je trekt een kaart uit de kaarten die tot nu toe verschenen zijn.</p>
       <div class="mk">
-        <button class="mk-kaart" id="mk-kaart" type="button" aria-label="Trek een kaart">
-          <span class="mk-binnen">
-            <span class="mk-zijde mk-rug"><img src="assets/kaart-rug.png" alt=""></span>
-            <span class="mk-zijde mk-voor" id="mk-voor"></span>
-          </span>
-        </button>
+        <div class="mk-tafel" id="mk-tafel">
+          <button class="mk-kaart" id="mk-kaart" type="button" aria-label="Draai de kaart om" tabindex="-1">
+            <span class="mk-binnen">
+              <span class="mk-zijde mk-rug"><img src="assets/kaart-rug.png" alt=""></span>
+              <span class="mk-zijde mk-voor" id="mk-voor"></span>
+            </span>
+          </button>
+        </div>
         <div class="mk-knoppen">
-          <button class="knop" id="mk-trek" type="button">Trek een kaart</button>
           <button class="knop licht" id="mk-draai" type="button" hidden>Draai om</button>
           <button class="knop rand" id="mk-nog" type="button" hidden>Nog een kaart</button>
         </div>
@@ -242,10 +261,36 @@
     var deck = KLAAR.filter(function (n) { return n <= dagen + 1; });
 
     var mk = document.querySelector('.mk'), voor = document.getElementById('mk-voor');
-    var kaartKnop = document.getElementById('mk-kaart'), trek = document.getElementById('mk-trek');
+    var tafel = document.getElementById('mk-tafel'), kaartKnop = document.getElementById('mk-kaart');
     var draai = document.getElementById('mk-draai'), nog = document.getElementById('mk-nog');
     var status = document.getElementById('mk-status'), minis = document.getElementById('mk-minis');
     var getrokken = [], huidig = null, achterkant = false, bezig = false;
+    var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* De waaier: zeven kaartruggen, losjes over elkaar, elk met een eigen draai en ritme. */
+    var X = [-1.75, -1.15, -0.55, 0, 0.55, 1.15, 1.75], R = [-9, -13, 7, -2, 11, -6, 15];
+    var plekken = X.map(function (x, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mk-plek';
+      if (i === 3) b.setAttribute('aria-label', 'Trek een kaart');
+      else { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      b.innerHTML = '<span class="mk-val"><span class="mk-drijf"><img src="assets/kaart-rug.png" alt=""></span></span>';
+      b.onclick = function () { kies(b); };
+      tafel.insertBefore(b, kaartKnop);
+      return b;
+    });
+    function schik() {
+      var z = [1, 2, 3, 4, 5, 6, 7].sort(function () { return Math.random() - .5; });
+      plekken.forEach(function (b, i) {
+        var hoog = (i % 2 ? -0.08 : 0.1) + (Math.random() - .5) * 0.08;
+        b.style.setProperty('--x', X[i] + (Math.random() - .5) * 0.12);
+        b.style.setProperty('--y', i === 3 ? -0.12 : hoog);
+        b.style.setProperty('--r', (R[i] + (Math.random() - .5) * 6) + 'deg');
+        b.style.setProperty('--d', (-Math.random() * 5.5) + 's');
+        b.style.zIndex = i === 3 ? 8 : z[i];
+      });
+    }
+    schik();
 
     function nr(n) { return (n < 10 ? '0' : '') + n; }
     function beeld(n, zijde) { return 'assets/kaart-' + nr(n) + '-' + zijde + '.png'; }
@@ -267,7 +312,7 @@
         b.type = 'button'; b.setAttribute('aria-label', 'Bekijk kaart ' + n);
         if (n === huidig) b.setAttribute('aria-current', 'true');
         b.innerHTML = '<img src="' + beeld(n, 'voorkant') + '" alt="">';
-        b.onclick = function () { huidig = n; achterkant = false; toon(n, 'voorkant'); bijwerken(); };
+        b.onclick = function () { bekijk(n); };
         minis.appendChild(b);
       });
     }
@@ -276,27 +321,61 @@
       draai.hidden = huidig === null;
       draai.textContent = achterkant ? 'Naar de voorkant' : 'Draai om';
       nog.hidden = huidig === null || over === 0;
-      trek.hidden = huidig !== null;
+      kaartKnop.tabIndex = huidig === null ? -1 : 0;
       status.textContent = huidig === null ? '' :
         (over === 0 ? 'Je hebt alle ' + deck.length + ' kaarten gezien die er nu zijn.' : '');
       tekenMinis();
     }
-    function trekKaart() {
-      if (bezig) return;
+    function wacht(ms) { return new Promise(function (r) { setTimeout(r, rustig ? 0 : ms); }); }
+
+    /* Tik op een rug: de andere kaarten zakken weg, deze schuift naar het midden, wordt groot en draait om. */
+    function kies(plek) {
+      if (bezig || huidig !== null) return;
       var pot = deck.filter(function (n) { return getrokken.indexOf(n) < 0; });
       if (!pot.length) return;
       bezig = true;
       var n = pot[Math.floor(Math.random() * pot.length)];
-      mk.classList.remove('open');
-      setTimeout(function () {
-        mk.classList.add('schud');
-        Promise.all([toon(n, 'voorkant'), new Promise(function (r) { setTimeout(r, 600); })]).then(function () {
-          mk.classList.remove('schud');
-          mk.classList.add('open');
-          getrokken.push(n); huidig = n; achterkant = false; bezig = false;
-          bijwerken();
-        });
-      }, mk.classList.contains('open') ? 500 : 0);
+      toon(n, 'voorkant').then(function () {
+        var s = plek.offsetWidth / kaartKnop.offsetWidth;
+        var x = parseFloat(plek.style.getPropertyValue('--x')) * plek.offsetWidth;
+        var y = parseFloat(plek.style.getPropertyValue('--y')) * plek.offsetHeight;
+        kaartKnop.classList.remove('uit');
+        kaartKnop.style.transition = 'none';
+        kaartKnop.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + plek.style.getPropertyValue('--r') + ') scale(' + s + ')';
+        plek.classList.add('weg');
+        mk.classList.add('gekozen');
+        kaartKnop.offsetWidth; // eerst de beginstand neerzetten, dan pas bewegen
+        kaartKnop.style.transition = rustig ? 'none' : 'transform .75s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+        kaartKnop.style.transform = '';
+        return wacht(800);
+      }).then(function () {
+        mk.classList.add('open');
+        getrokken.push(n); huidig = n; achterkant = false;
+        return wacht(900);
+      }).then(function () { bezig = false; bijwerken(); kaartKnop.focus({ preventScroll: true }); });
+    }
+    /* Terug naar de waaier, opnieuw geschud. */
+    function nogEen() {
+      if (bezig) return;
+      bezig = true;
+      kaartKnop.classList.add('uit');
+      wacht(300).then(function () {
+        mk.classList.remove('open', 'gekozen');
+        plekken.forEach(function (b) { b.classList.remove('weg'); });
+        schik();
+        huidig = null; achterkant = false; bezig = false;
+        bijwerken();
+        plekken[3].focus({ preventScroll: true });
+      });
+    }
+    /* Een eerder getrokken kaart terugzien: direct groot, voorkant boven. */
+    function bekijk(n) {
+      if (bezig) return;
+      toon(n, 'voorkant').then(function () {
+        kaartKnop.classList.remove('uit'); kaartKnop.style.transform = '';
+        mk.classList.add('gekozen', 'open');
+        huidig = n; achterkant = false; bijwerken();
+      });
     }
     function draaiOm() {
       if (huidig === null || bezig) return;
@@ -310,8 +389,8 @@
       }, 450);
     }
     if (!deck.length) { mk.hidden = true; return; }
-    kaartKnop.onclick = function () { huidig === null ? trekKaart() : draaiOm(); };
-    trek.onclick = trekKaart; nog.onclick = trekKaart; draai.onclick = draaiOm;
+    kaartKnop.onclick = function () { if (huidig !== null) draaiOm(); };
+    nog.onclick = nogEen; draai.onclick = draaiOm;
     deck.forEach(function (n) { laad(beeld(n, 'voorkant')); });
   })();
 
