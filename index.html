@@ -103,6 +103,12 @@
     transition:transform .9s cubic-bezier(.3,.7,.2,1)}
   .mk.open .mk-binnen{transform:rotateY(180deg)}
   .mk-uitleg{font-weight:600}
+  .mk-deel{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .mk-deelknoppen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .deel{appearance:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;text-decoration:none;
+    background:var(--wit);color:var(--aubergine);box-shadow:inset 0 0 0 2px var(--aubergine);padding:9px 16px;border-radius:999px}
+  .deel:hover,.deel:focus-visible{background:var(--aubergine);color:var(--wit);outline:none}
+  .mk-deeltip{font-size:14px;max-width:28em;color:#4a3d43}
   .mk-zijde{position:absolute;inset:0;display:block;border-radius:16px;overflow:hidden;backface-visibility:hidden;
     -webkit-backface-visibility:hidden;box-shadow:0 22px 44px -20px rgba(36,20,28,.55)}
   .mk-zijde img{width:100%;height:100%;object-fit:cover;display:block}
@@ -213,6 +219,18 @@
           <button class="knop licht" id="mk-draai" type="button" hidden>Draai om</button>
           <button class="knop rand" id="mk-nog" type="button" hidden>Nog een kaart</button>
         </div>
+        <div class="mk-deel" id="mk-deel" hidden>
+          <p class="label">Deel deze kaart</p>
+          <div class="mk-deelknoppen">
+            <button type="button" class="deel" id="deel-native" hidden>Delen</button>
+            <a class="deel" id="deel-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="deel" id="deel-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a class="deel" id="deel-x" target="_blank" rel="noopener">X</a>
+            <a class="deel" id="deel-download" download>Download kaart</a>
+            <button type="button" class="deel" id="deel-kopieer">Kopieer link</button>
+          </div>
+          <p class="mk-deeltip">Voor Instagram, TikTok en Snapchat: download de kaart en plaats hem in de app. Op je telefoon kan het ook via Delen.</p>
+        </div>
         <p class="mk-status" id="mk-status" aria-live="polite"></p>
         <div class="mk-minis" id="mk-minis" aria-label="Kaarten die je al getrokken hebt"></div>
       </div>
@@ -253,7 +271,7 @@
   /* Kaartentrekker. Kaart n verschijnt op 25 november + (n-1) dagen. Een kaart komt pas in het deck
      als er ook een beeld van is (KLAAR). Nieuwe export? Zet het nummer in KLAAR en de PNG's in assets/. */
   (function () {
-    var KLAAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    var KLAAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
     var START = new Date(2026, 10, 25);            // 25 november 2026
     var TEST = /[?&]kaartdatum=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
     var nu = TEST ? new Date(+TEST[1], TEST[2] - 1, +TEST[3]) : new Date();
@@ -325,7 +343,56 @@
       status.textContent = huidig === null ? '' :
         (over === 0 ? 'Je hebt alle ' + deck.length + ' kaarten gezien die er nu zijn.' : '');
       tekenMinis();
+      deelBijwerken();
     }
+
+    /* Delen. Elke kaart heeft een eigen pagina (kaart/NN/) met de kaart als voorbeeldbeeld,
+       zodat LinkedIn, Facebook en X de juiste kaart laten zien. */
+    var TITELS = ['', 'Erken dat je bent opgegroeid in een seksistische wereld.', 'Noem wie het doet.', 'Geloof haar.',
+      'Onderzoek je eigen overtuigingen over vrouwen.', 'Lach niet mee.',
+      'Laat het niet passeren als je vrienden kleinerend over vrouwen praten.',
+      'Praat met andere mannen over seksisme en geweld.', 'Grijp in als je online intimidatie ziet.',
+      'Praat met je zoon over respect en instemming.', 'Laat jongens en mannen hun emoties voelen.',
+      'Neem het op voor een man die laat zien dat iets hem raakt.',
+      'Laat de vrouwen en meisjes in je leven weten dat je achter ze staat.',
+      'Stap erop af als je ziet dat een vrouw op straat wordt lastiggevallen.',
+      'Meld grensoverschrijdend gedrag dat je op je werk ziet.', 'Gebruik je positie.', 'Doe de Anti-Seksist Belofte.'];
+    var deel = document.getElementById('mk-deel'), dNative = document.getElementById('deel-native');
+    var dLi = document.getElementById('deel-linkedin'), dFb = document.getElementById('deel-facebook');
+    var dX = document.getElementById('deel-x'), dDl = document.getElementById('deel-download');
+    var dKopie = document.getElementById('deel-kopieer');
+    function deelUrl(n) { return 'https://beinclusivist.com/kaart/' + nr(n) + '/'; }
+    function deelTekst(n) { return 'Medestander-kaart ' + n + ': ' + TITELS[n] + ' #medestander #OrangeTheWorld'; }
+    function deelBijwerken() {
+      deel.hidden = huidig === null;
+      if (huidig === null) return;
+      var u = encodeURIComponent(deelUrl(huidig)), t = encodeURIComponent(deelTekst(huidig));
+      dLi.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+      dFb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+      dX.href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+      dDl.href = beeld(huidig, 'voorkant');
+      dDl.setAttribute('download', 'medestander-kaart-' + nr(huidig) + '.png');
+    }
+    if (navigator.share) {
+      dNative.hidden = false;
+      dNative.onclick = function () {
+        var n = huidig; if (n === null) return;
+        var gegevens = { title: 'Medestander-kaart ' + n, text: deelTekst(n), url: deelUrl(n) };
+        fetch(beeld(n, 'voorkant')).then(function (r) { return r.blob(); }).then(function (b) {
+          var f = new File([b], 'medestander-kaart-' + nr(n) + '.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) gegevens.files = [f];
+        }).catch(function () {}).then(function () {
+          navigator.share(gegevens).catch(function () {});
+        });
+      };
+    }
+    dKopie.onclick = function () {
+      if (huidig === null) return;
+      var u = deelUrl(huidig);
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () {
+        status.textContent = 'De link is gekopieerd.';
+      }, function () { status.textContent = u; });
+    };
     function wacht(ms) { return new Promise(function (r) { setTimeout(r, rustig ? 0 : ms); }); }
 
     /* Tik op een rug: de andere kaarten zakken weg, deze schuift naar het midden, wordt groot en draait om. */
@@ -391,6 +458,12 @@
     if (!deck.length) { mk.hidden = true; return; }
     kaartKnop.onclick = function () { if (huidig !== null) draaiOm(); };
     nog.onclick = nogEen; draai.onclick = draaiOm;
+    /* Binnengekomen via een gedeelde link (?kaart=7): laat die kaart meteen zien, als hij al verschenen is. */
+    var gevraagd = /[?&]kaart=(\d+)/.exec(location.search);
+    if (gevraagd && deck.indexOf(+gevraagd[1]) >= 0) {
+      var g = +gevraagd[1];
+      getrokken.push(g); bekijk(g);
+    }
     deck.forEach(function (n) { laad(beeld(n, 'voorkant')); });
   })();
 
