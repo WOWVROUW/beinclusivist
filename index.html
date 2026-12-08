@@ -77,6 +77,12 @@
   .tegel{background:var(--wit);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;
     box-shadow:0 10px 30px -18px rgba(36,20,28,.35)}
   .tegel .knop{margin-top:auto;align-self:flex-start;font-size:15px;padding:14px 22px}
+  .tegel .knop.rand:hover,.tegel .knop.rand:focus{background:var(--oranje);color:var(--wit);box-shadow:inset 0 0 0 2px var(--oranje)}
+  .ingangen .intro{max-width:none}
+  .citaat{margin:40px auto 0;max-width:760px;background:var(--wit);border-left:8px solid var(--oranje);border-radius:0 18px 18px 0;padding:28px 32px}
+  .citaat-nl{font-size:18px;margin-bottom:14px}
+  .citaat blockquote p{font-family:'Lora',Georgia,serif;font-style:italic;font-size:21px;line-height:1.5;color:var(--oranje)}
+  .citaat figcaption{margin-top:12px;font-weight:700;font-size:15px;letter-spacing:.04em}
   .tegel .rond{width:54px;height:54px;border-radius:50%;background:var(--oranje);color:var(--wit);font-weight:800;font-size:24px;
     display:flex;align-items:center;justify-content:center}
 
@@ -193,7 +199,6 @@
           <span class="rond" aria-hidden="true">1</span>
           <h3>Je ogen zijn opengegaan</h3>
           <p>Misschien heeft iemand om wie je geeft geweld meegemaakt. Misschien maak je je zorgen om je dochters, of wil je je zonen een andere manier van man-zijn meegeven dan wat jij zelf om je heen zag. Of je hebt zelf te maken gehad met de driehoek van mannengeweld: geweld tegen vrouwen, tegen andere mannen en tegen jezelf hangen met elkaar samen.</p>
-          <p>Jackson Katz zegt het zo: hij voelt zich niet schuldig omdat hij man, wit of hetero is. Hij is er niet trots op en schaamt zich er niet voor, maar hij voelt zich er wel verantwoordelijk voor.</p>
           <a class="knop rand" href="#aanmelden">Ik word medestander</a>
         </article>
         <article class="tegel">
@@ -209,6 +214,11 @@
           <a class="knop rand" href="#organisaties">Voor teams</a>
         </article>
       </div>
+      <figure class="citaat">
+        <p class="citaat-nl">Jackson Katz zegt het zo: hij voelt zich niet schuldig omdat hij man, wit of hetero is. Hij is er niet trots op en schaamt zich er niet voor, maar hij voelt zich er wel verantwoordelijk voor.</p>
+        <blockquote lang="en"><p>&ldquo;I don&rsquo;t feel guilty for being a man or a white person or for being heterosexual. That&rsquo;s silly. As far as I know, I was born that way. Why should I feel guilty about it? I&rsquo;m neither proud nor ashamed of any of those features of my identity, but I do feel responsible for all of them.&rdquo;</p></blockquote>
+        <figcaption>Jackson Katz, <cite>Every Man</cite></figcaption>
+      </figure>
     </div>
   </section>
 
