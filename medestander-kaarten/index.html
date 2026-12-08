@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medestander-kaarten | Be Inclusivist</title>
+<meta name="description" content="Zestien dagen, zestien kaarten: elke dag één actie die jij als man zelf kunt ondernemen tegen geweld tegen vrouwen. Orange the World 2026.">
+<meta property="og:title" content="Medestander-kaarten">
+<meta property="og:description" content="Zestien dagen, elke dag één actie die jij zelf kunt ondernemen. Orange the World 2026.">
+<meta property="og:image" content="https://beinclusivist.com/assets/kaart-01-voorkant.png">
+<link rel="canonical" href="https://beinclusivist.com/medestander-kaarten/">
+<link rel="preload" href="../assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Fonts uit Hiltje's eigen fontmap (Website/Fonts), zelf gehost: geen verbinding met Google.
+     Hanken Grotesk voor koppen en tekst (terugkerend over de drie merken), Lora cursief voor citaten. */
+  @font-face{font-family:'Hanken Grotesk';src:url('../assets/fonts/hanken-grotesk-var.woff2') format('woff2');
+    font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:'Lora';src:url('../assets/fonts/lora-italic-var.woff2') format('woff2');
+    font-weight:400 700;font-style:italic;font-display:swap}
+  :root{
+    --oranje:#FF4E00;
+    --oranje-tekst:#D94200;
+    --aubergine:#24141C;
+    --zwart:#141414;
+    --wit:#FFFFFF;
+    --zacht:#FFF4EE;
+    --sans:'Hanken Grotesk',Arial,sans-serif;
+    --lora:'Lora',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--zwart);background:var(--wit);font-size:19px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .label{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+
+  header.top{background:var(--oranje);color:var(--wit)}
+  header.top a.label{color:var(--aubergine)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+
+  /* Golvenpatroon zoals op de rug van de kaart: lichtere halve bogen, effen vlak in het midden */
+  .hero{background:var(--oranje) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='68'%3E%3Cpath d='M3 58A63 56 0 0 1 129 58Z' fill='%23FF6D2E'/%3E%3C/svg%3E") calc(50% - 66px) 4px/132px 68px repeat;
+    color:var(--aubergine);padding:136px 0;overflow:hidden}
+  /* Wit blok: breedte in hele boogparen, hoogte in hele rijen (script onderaan), zodat er nergens een halve boog staat */
+  .hero h1{color:var(--oranje)}
+  .hero .wrap{background:var(--wit);padding:40px 44px 48px;border-radius:4px;
+    width:calc(100% - 132px);width:round(down,100% - 132px,264px);max-width:1056px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;align-content:center}
+  .hero h1{font-weight:800;font-size:clamp(44px,7vw,84px);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+  .hero .thema{margin-top:20px;font-weight:600;font-size:20px}
+  .hero p.lead{margin-top:18px;font-size:21px;max-width:30em}
+  .hero img{width:100%;height:auto;max-width:420px;display:block;margin:0 auto;border-radius:18px}
+
+  .knop{display:inline-block;margin-top:28px;background:var(--aubergine);color:var(--wit);text-decoration:none;font-weight:800;
+    font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border-radius:999px}
+  .knop:hover,.knop:focus{background:var(--zwart);outline:3px solid var(--wit);outline-offset:2px}
+  .knop.licht{background:var(--oranje)}
+  .knop.licht:hover,.knop.licht:focus{background:var(--aubergine);outline-color:var(--oranje)}
+
+  section{padding:72px 0}
+  h2{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;text-transform:uppercase;margin-bottom:20px}
+  .citaat{font-family:var(--lora);font-style:italic;font-weight:500;color:var(--oranje-tekst);font-size:clamp(24px,3vw,32px);line-height:1.3;max-width:26em}
+
+  .hoe{background:var(--zacht)}
+  .hoe .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .hoe img{width:100%;height:auto;max-width:400px;display:block;border-radius:14px;box-shadow:0 10px 30px rgba(36,20,28,.15)}
+  .hoe ul{list-style:none;margin-top:16px}
+  .hoe li{padding:10px 0;border-bottom:1px solid rgba(36,20,28,.12)}
+  .hoe li strong{font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.04em;display:block}
+
+  .ringen ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:ring}
+  .ringen li{counter-increment:ring;background:var(--oranje);color:var(--wit);border-radius:18px;padding:24px 20px;min-height:150px;
+    display:flex;flex-direction:column;justify-content:space-between}
+  .ringen li::before{content:"Ring " counter(ring);font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+  .ringen li span{font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase}
+  .ringen li small{font-size:15px;opacity:.9}
+
+  .trek{background:var(--zacht);text-align:center;overflow:hidden}
+  .trek p{max-width:34em;margin:0 auto}
+  /* Telefoonbreedte, ook op desktop: de tool staat in een smalle kolom, de waaier loopt aan de randen weg. */
+  .mk{--W:min(300px,76vw);--w:min(170px,42vw);display:flex;flex-direction:column;align-items:center;gap:24px;
+    width:100%;max-width:460px;margin:24px auto 0}
+  .mk [hidden]{display:none!important}
+  /* De tafel: een band kaartruggen in twee rijen die langzaam voorbij schuift. Je kunt hem met je vinger
+     (of muis) heen en weer schuiven. Tik een kaart aan: die schuift naar het midden en draait om. */
+  .mk-tafel{position:relative;width:100%;height:calc(var(--W) * 1.25 + 40px);overflow:hidden;touch-action:pan-y;
+    cursor:grab;-webkit-user-select:none;user-select:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .mk-tafel.sleept{cursor:grabbing}
+  .mk.gekozen .mk-tafel{-webkit-mask-image:none;mask-image:none;cursor:default}
+  /* Desktop: de band is breder dan de smalle kolom, zodat je meer kaarten ziet. */
+  @media (min-width:860px){ .mk-tafel{width:min(900px,100vw - 48px);flex-shrink:0} }
+  .mk-plek{appearance:none;border:0;padding:0;background:none;cursor:inherit;position:absolute;left:50%;top:50%;
+    width:var(--w);height:calc(var(--w) * 1.25);will-change:transform;-webkit-tap-highlight-color:transparent}
+  .mk-plek img{pointer-events:none;-webkit-user-drag:none}
+  .mk-plek:focus-visible{outline:none}
+  .mk-plek:focus-visible .mk-val{outline:3px solid var(--aubergine);outline-offset:6px;border-radius:14px}
+  .mk-val{display:block;width:100%;height:100%;transition:transform .5s ease,opacity .4s ease}
+  .mk-plek:hover .mk-val{transform:translateY(-10px)}
+  .mk.gekozen .mk-plek{pointer-events:none}
+  .mk.gekozen .mk-val{opacity:0;transform:translateY(40px) scale(.92)}
+  .mk-plek.weg{visibility:hidden}
+  .mk-drijf{display:block;width:100%;height:100%}
+  .mk-drijf img{width:100%;height:100%;display:block;border-radius:12px;box-shadow:0 16px 30px -16px rgba(36,20,28,.55)}
+
+  .mk-kaart{appearance:none;border:0;padding:0;background:none;cursor:pointer;position:absolute;left:50%;top:50%;
+    width:var(--W);height:calc(var(--W) * 1.25);margin:calc(var(--W) * -.625) 0 0 calc(var(--W) * -.5);perspective:1600px;
+    visibility:hidden;transition:opacity .3s ease;z-index:20}
+  .mk.gekozen .mk-kaart{visibility:visible}
+  .mk-kaart.uit{opacity:0}
+  .mk-kaart:focus-visible{outline:3px solid var(--aubergine);outline-offset:8px;border-radius:20px}
+  .mk-binnen{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+  .mk.open .mk-binnen{transform:rotateY(180deg)}
+  .mk-uitleg{font-weight:600}
+  .mk-deel{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .mk-deelknoppen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .deel{appearance:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;text-decoration:none;
+    background:var(--wit);color:var(--aubergine);box-shadow:inset 0 0 0 2px var(--aubergine);padding:9px 16px;border-radius:999px}
+  .deel:hover,.deel:focus-visible{background:var(--aubergine);color:var(--wit);outline:none}
+  .mk-deeltip{font-size:14px;max-width:28em;color:#4a3d43}
+  .mk-zijde{position:absolute;inset:0;display:block;border-radius:16px;overflow:hidden;backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;box-shadow:0 22px 44px -20px rgba(36,20,28,.55)}
+  .mk-zijde img{width:100%;height:100%;object-fit:cover;display:block}
+  .mk-voor{transform:rotateY(180deg)}
+  .mk-knoppen{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .mk-knoppen .knop{margin-top:0;border:0;cursor:pointer;font-family:inherit}
+  .knop.rand{background:transparent;color:var(--aubergine);box-shadow:inset 0 0 0 2px var(--aubergine)}
+  .knop.rand:hover,.knop.rand:focus{background:var(--aubergine);color:var(--wit)}
+  .mk-status{font-size:17px;min-height:1.5em}
+  .mk-minis{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .mk-minis button{appearance:none;border:0;padding:0;background:none;cursor:pointer;width:64px;border-radius:8px;overflow:hidden;
+    box-shadow:0 6px 14px -8px rgba(36,20,28,.6)}
+  .mk-minis button[aria-current="true"]{outline:3px solid var(--aubergine);outline-offset:3px}
+  .mk-minis img{width:100%;display:block}
+  @media (prefers-reduced-motion:reduce){ .mk-binnen,.mk-val{transition:none} }
+
+  .aanmelden{background:var(--aubergine);color:var(--wit);text-align:center}
+  .aanmelden p{max-width:34em;margin:0 auto;font-size:20px}
+
+  footer{padding:36px 0 48px;font-size:15px;color:#4a3d43}
+  footer .wrap{display:flex;flex-direction:column;gap:8px}
+  footer .hulp{max-width:46em;margin-bottom:6px}
+
+  @media (max-width:820px){
+    .hero .wrap,.hoe .grid{grid-template-columns:1fr}
+    .hero{padding:68px 0}
+    .hero .wrap{padding:28px 22px 36px;width:100%}
+    .ringen ol{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:460px){ .ringen ol{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="label" href="../" style="text-decoration:none">beinclusivist.com</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titel">
+    <div class="wrap">
+      <div>
+        <h1 id="titel">Medestander-kaarten</h1>
+        <p class="thema">Orange the World 2026 · Allemaal in actie: met mannen en jongens tegen geweld</p>
+        <p class="lead">Zestien dagen lang, van 25 november tot en met 10 december, elke dag een kaart met één actie die jij zelf kunt ondernemen.</p>
+        <a class="knop" href="#aanmelden">Ik word medestander</a>
+      </div>
+      <img src="../assets/kaart-01-schudden-en-omdraaien.gif" width="640" height="600"
+           alt="Een deck Medestander-kaarten wordt geschud. De bovenste kaart draait om: kaart 1, Erken dat je bent opgegroeid in een seksistische wereld.">
+    </div>
+  </section>
+
+  <section aria-labelledby="waarom">
+    <div class="wrap">
+      <h2 id="waarom">Waarom medestander?</h2>
+      <p class="citaat">“We kunnen dit probleem niet aanpakken zonder mannen en jongens.”</p>
+    </div>
+  </section>
+
+  <section class="hoe" aria-labelledby="hoe">
+    <div class="wrap grid">
+      <div>
+        <h2 id="hoe">Zo werkt het</h2>
+        <p>Je krijgt elke dag één kaart in je mail, met een begeleidende uitleg. Op de voorkant staat de actie. Op de achterkant staan vier blokken:</p>
+        <ul>
+          <li><strong>Waarom</strong>waarom deze actie ertoe doet</li>
+          <li><strong>Check jezelf</strong>één vraag aan jezelf</li>
+          <li><strong>Vandaag</strong>één kleine stap voor vandaag</li>
+          <li><strong>Spreek met een andere man</strong>één zin om het gesprek te beginnen</li>
+        </ul>
+        <p style="margin-top:18px">Meld je je later aan? Dan krijg je alle zestien kaarten, vanaf kaart 1.</p>
+      </div>
+      <img src="../assets/kaart-01-achterkant.png" width="1080" height="1350" loading="lazy"
+           alt="Achterkant van Medestander-kaart 1 met de blokken Waarom, Check jezelf, Vandaag en Spreek met een andere man.">
+    </div>
+  </section>
+
+  <section class="ringen" aria-labelledby="ringen">
+    <div class="wrap">
+      <h2 id="ringen">Vier ringen</h2>
+      <p>De kaarten beginnen bij jou en gaan steeds een ring verder naar buiten.</p>
+      <ol>
+        <li><span>Jijzelf</span><small>kaart 1 t/m 4</small></li>
+        <li><span>Je vrienden en mannen om je heen</span><small>kaart 5 t/m 8</small></li>
+        <li><span>Thuis</span><small>kaart 9 t/m 12</small></li>
+        <li><span>Werk en buiten</span><small>kaart 13 t/m 16</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kaartentrekker: alleen kaarten die al verschenen zijn (kaart n vanaf 25 november + n-1) -->
+  <section class="trek" id="trek" aria-labelledby="trek-titel">
+    <div class="wrap">
+      <h2 id="trek-titel">Trek een Medestander-kaart</h2>
+      <p>Tik op een kaart. Je trekt een kaart uit de kaarten die tot nu toe verschenen zijn.</p>
+      <div class="mk">
+        <div class="mk-tafel" id="mk-tafel">
+          <button class="mk-kaart" id="mk-kaart" type="button" aria-label="Draai de kaart om" tabindex="-1">
+            <span class="mk-binnen">
+              <span class="mk-zijde mk-rug"><img src="../assets/kaart-rug.png" alt=""></span>
+              <span class="mk-zijde mk-voor" id="mk-voor"></span>
+            </span>
+          </button>
+        </div>
+        <div class="mk-knoppen">
+          <button class="knop licht" id="mk-draai" type="button" hidden>Draai om</button>
+          <button class="knop rand" id="mk-nog" type="button" hidden>Nog een kaart</button>
+        </div>
+        <div class="mk-deel" id="mk-deel" hidden>
+          <p class="label">Deel deze kaart</p>
+          <div class="mk-deelknoppen">
+            <button type="button" class="deel" id="deel-native" hidden>Delen</button>
+            <a class="deel" id="deel-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="deel" id="deel-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a class="deel" id="deel-x" target="_blank" rel="noopener">X</a>
+            <a class="deel" id="deel-download" download>Download kaart</a>
+            <button type="button" class="deel" id="deel-kopieer">Kopieer link</button>
+          </div>
+          <p class="mk-deeltip">Voor Instagram, TikTok en Snapchat: download de kaart en plaats hem in de app. Op je telefoon kan het ook via Delen.</p>
+        </div>
+        <p class="mk-status" id="mk-status" aria-live="polite"></p>
+        <div class="mk-minis" id="mk-minis" aria-label="Kaarten die je al getrokken hebt"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flodesk-formulier "Medestander Optin" op het aubergine vlak, verder Flodesk-stijl -->
+  <section class="aanmelden" id="aanmelden" aria-label="Aanmelden voor de Medestander-kaarten">
+    <div id="fd-form-6b06bf295664e35698254918"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Medestander-kaarten zijn een initiatief van Hiltje Oude Luttikhuis.</p>
+    <p><a href="../privacy/">Privacyverklaring</a> · <a href="../algemene-voorwaarden/">Algemene voorwaarden</a></p>
+    <p class="hulp">Wordt er geweld tegen jou gebruikt, ook als man? Of gebruik je zelf geweld? Zoek hulp. Maak een afspraak bij je huisarts of bel Veilig Thuis voor advies: 0800-2000 (gratis). Bij acuut gevaar: bel 112.</p>
+    <p>© 2026 Hiltje Oude Luttikhuis</p>
+  </div>
+</footer>
+
+<script>
+  /* Hero: hoogte van het witte blok afronden op hele boogrijen (68 px), zodat het patroon onderaan niet halverwege stopt. */
+  (function(){
+    var blok = document.querySelector('.hero .wrap');
+    function lijnUit(){
+      blok.style.minHeight = '';
+      var h = blok.getBoundingClientRect().height;
+      blok.style.minHeight = (Math.ceil((h - 0.5) / 68) * 68) + 'px';
+    }
+    lijnUit();
+    window.addEventListener('resize', lijnUit);
+    window.addEventListener('load', lijnUit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lijnUit);
+  })();
+</script>
+
+<script>
+  /* Kaartentrekker. Kaart n verschijnt op 25 november + (n-1) dagen. Een kaart komt pas in het deck
+     als er ook een beeld van is (KLAAR). Nieuwe export? Zet het nummer in KLAAR en de PNG's in assets/. */
+  (function () {
+    var KLAAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+    var START = new Date(2026, 10, 25);            // 25 november 2026
+    var TEST = /[?&]kaartdatum=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+    var nu = TEST ? new Date(+TEST[1], TEST[2] - 1, +TEST[3]) : new Date();
+    var dagen = Math.floor((new Date(nu.getFullYear(), nu.getMonth(), nu.getDate()) - START) / 864e5);
+    var deck = KLAAR.filter(function (n) { return n <= dagen + 1; });
+
+    var mk = document.querySelector('.mk'), voor = document.getElementById('mk-voor');
+    var tafel = document.getElementById('mk-tafel'), kaartKnop = document.getElementById('mk-kaart');
+    var draai = document.getElementById('mk-draai'), nog = document.getElementById('mk-nog');
+    var status = document.getElementById('mk-status'), minis = document.getElementById('mk-minis');
+    var getrokken = [], huidig = null, achterkant = false, bezig = false;
+    var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* De band: veertien kaartruggen in twee rijen die over elkaar vallen. De band schuift langzaam naar links
+       en loopt rond. Met je vinger of muis schuif je hem zelf heen en weer; tik (zonder te schuiven) kiest een kaart. */
+    var AANTAL = 14, plekken = [];
+    for (var i = 0; i < AANTAL; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mk-plek';
+      if (i === 0) b.setAttribute('aria-label', 'Trek een kaart');
+      else { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      b.innerHTML = '<span class="mk-val"><span class="mk-drijf"><img src="../assets/kaart-rug.png" alt="" draggable="false"></span></span>';
+      (function (b) {
+        b.onclick = function (e) {
+          if (gesleept) return;                              // dit was schuiven, geen tik
+          kies(e.detail === 0 ? dichtstbij() : b);           // toetsenbord: de kaart in het midden
+        };
+      })(b);
+      tafel.insertBefore(b, kaartKnop);
+      plekken.push(b);
+    }
+    function schik() {
+      plekken.forEach(function (b, i) {
+        b._rij = i % 2 ? -1 : 1;                             // om en om boven en onder
+        b._dy = (b._rij < 0 ? -0.2 : 0.16) + (Math.random() - .5) * 0.06;
+        b._r = (b._rij < 0 ? -1 : 1) * (3 + Math.random() * 9) * (Math.random() < .5 ? -1 : 1);
+        b._dx = (Math.random() - .5) * 0.1;
+        b.style.zIndex = b._rij < 0 ? 1 + Math.floor(Math.random() * 4) : 4 + Math.floor(Math.random() * 4);
+      });
+    }
+    schik();
+
+    var schuif = 0, snelheid = 0, BASIS = rustig ? 0 : 22;  // px per seconde
+    var gesleept = false, sleep = null, laatst = performance.now();
+    function zet() {
+      var w = plekken[0].offsetWidth, h = plekken[0].offsetHeight, stap = w * 0.62, L = AANTAL * stap;
+      plekken.forEach(function (b, i) {
+        var x = ((i * stap - schuif) % L + L) % L - L / 2 + b._dx * w;
+        var y = b._dy * h;
+        b._x = x; b._y = y;
+        b.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + b._r.toFixed(1) + 'deg)';
+      });
+    }
+    function dichtstbij() {
+      return plekken.reduce(function (a, b) { return Math.abs(b._x) + (b._rij < 0 ? 0 : 1) < Math.abs(a._x) + (a._rij < 0 ? 0 : 1) ? b : a; });
+    }
+    function tik(t) {
+      var dt = Math.min(0.05, (t - laatst) / 1000); laatst = t;
+      if (!sleep && !mk.classList.contains('gekozen')) {
+        schuif += (BASIS + snelheid) * dt;
+        snelheid *= Math.pow(0.04, dt);                      // een zwiep loopt rustig uit
+        zet();
+      }
+      requestAnimationFrame(tik);
+    }
+    zet(); requestAnimationFrame(tik);
+    window.addEventListener('resize', zet);
+
+    tafel.addEventListener('pointerdown', function (e) {
+      if (mk.classList.contains('gekozen') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      gesleept = false;
+      sleep = { x: e.clientX, y: e.clientY, s: schuif, t: performance.now(), vx: 0, px: e.clientX };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!sleep) return;
+      var dx = e.clientX - sleep.x;
+      if (!gesleept && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sleep.y)) {
+        gesleept = true; tafel.classList.add('sleept');
+      }
+      if (!gesleept) return;
+      var nu = performance.now(), dt = Math.max(1, nu - sleep.t);
+      sleep.vx = (e.clientX - sleep.px) / dt * 1000;        // px per seconde
+      sleep.px = e.clientX; sleep.t = nu;
+      schuif = sleep.s - dx; zet();
+      e.preventDefault();
+    }, { passive: false });
+    function los() {
+      if (!sleep) return;
+      if (gesleept) snelheid = Math.max(-2500, Math.min(2500, -sleep.vx)) - BASIS;
+      sleep = null; tafel.classList.remove('sleept');
+      laatst = performance.now();
+      setTimeout(function () { gesleept = false; }, 0); // de click na het loslaten nog negeren
+    }
+    window.addEventListener('pointerup', los);
+    window.addEventListener('pointercancel', los);
+
+    function nr(n) { return (n < 10 ? '0' : '') + n; }
+    function beeld(n, zijde) { return '../assets/kaart-' + nr(n) + '-' + zijde + '.png'; }
+    function laad(src) {
+      return new Promise(function (klaar) {
+        var i = new Image(); i.onload = function () { klaar(i); }; i.onerror = function () { klaar(null); }; i.src = src;
+      });
+    }
+    function toon(n, zijde) {
+      return laad(beeld(n, zijde)).then(function (img) {
+        voor.innerHTML = '';
+        if (img) { img.alt = 'Medestander-kaart ' + n + ', ' + zijde; voor.appendChild(img); }
+      });
+    }
+    function tekenMinis() {
+      minis.innerHTML = '';
+      getrokken.forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', 'Bekijk kaart ' + n);
+        if (n === huidig) b.setAttribute('aria-current', 'true');
+        b.innerHTML = '<img src="' + beeld(n, 'voorkant') + '" alt="">';
+        b.onclick = function () { bekijk(n); };
+        minis.appendChild(b);
+      });
+    }
+    function bijwerken() {
+      var over = deck.filter(function (n) { return getrokken.indexOf(n) < 0; }).length;
+      draai.hidden = huidig === null;
+      draai.textContent = achterkant ? 'Naar de voorkant' : 'Draai om';
+      nog.hidden = huidig === null || over === 0;
+      kaartKnop.tabIndex = huidig === null ? -1 : 0;
+      status.textContent = huidig === null ? '' :
+        (over === 0 ? 'Je hebt alle ' + deck.length + ' kaarten gezien die er nu zijn.' : '');
+      tekenMinis();
+      deelBijwerken();
+    }
+
+    /* Delen. Elke kaart heeft een eigen pagina (kaart/NN/) met de kaart als voorbeeldbeeld,
+       zodat LinkedIn, Facebook en X de juiste kaart laten zien. */
+    var TITELS = ['', 'Erken dat je bent opgegroeid in een seksistische wereld.', 'Noem wie het doet.', 'Geloof haar.',
+      'Onderzoek je eigen overtuigingen over vrouwen.', 'Lach niet mee.',
+      'Laat het niet passeren als je vrienden kleinerend over vrouwen praten.',
+      'Praat met andere mannen over seksisme en geweld.', 'Grijp in als je online intimidatie ziet.',
+      'Praat met je zoon over respect.', 'Laat jongens en mannen hun emoties voelen.',
+      'Neem het op voor een man die laat zien dat iets hem raakt.',
+      'Laat de vrouwen en meisjes in je leven weten dat je achter ze staat.',
+      'Stap erop af als je ziet dat een vrouw op straat wordt lastiggevallen.',
+      'Meld grensoverschrijdend gedrag dat je op je werk ziet.', 'Gebruik je positie.', 'Doe de Anti-Seksist Belofte.'];
+    var deel = document.getElementById('mk-deel'), dNative = document.getElementById('deel-native');
+    var dLi = document.getElementById('deel-linkedin'), dFb = document.getElementById('deel-facebook');
+    var dX = document.getElementById('deel-x'), dDl = document.getElementById('deel-download');
+    var dKopie = document.getElementById('deel-kopieer');
+    function deelUrl(n) { return 'https://beinclusivist.com/kaart/' + nr(n) + '/'; }
+    function deelTekst(n) { return 'Medestander-kaart ' + n + ': ' + TITELS[n] + ' #medestander #OrangeTheWorld'; }
+    function deelBijwerken() {
+      deel.hidden = huidig === null;
+      if (huidig === null) return;
+      var u = encodeURIComponent(deelUrl(huidig)), t = encodeURIComponent(deelTekst(huidig));
+      dLi.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+      dFb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+      dX.href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+      dDl.href = beeld(huidig, 'voorkant');
+      dDl.setAttribute('download', 'medestander-kaart-' + nr(huidig) + '.png');
+    }
+    if (navigator.share) {
+      dNative.hidden = false;
+      dNative.onclick = function () {
+        var n = huidig; if (n === null) return;
+        var gegevens = { title: 'Medestander-kaart ' + n, text: deelTekst(n), url: deelUrl(n) };
+        fetch(beeld(n, 'voorkant')).then(function (r) { return r.blob(); }).then(function (b) {
+          var f = new File([b], 'medestander-kaart-' + nr(n) + '.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) gegevens.files = [f];
+        }).catch(function () {}).then(function () {
+          navigator.share(gegevens).catch(function () {});
+        });
+      };
+    }
+    dKopie.onclick = function () {
+      if (huidig === null) return;
+      var u = deelUrl(huidig);
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () {
+        status.textContent = 'De link is gekopieerd.';
+      }, function () { status.textContent = u; });
+    };
+    function wacht(ms) { return new Promise(function (r) { setTimeout(r, rustig ? 0 : ms); }); }
+
+    /* Tik op een rug: de andere kaarten zakken weg, deze schuift naar het midden, wordt groot en draait om. */
+    function kies(plek) {
+      if (bezig || huidig !== null) return;
+      var pot = deck.filter(function (n) { return getrokken.indexOf(n) < 0; });
+      if (!pot.length) return;
+      bezig = true;
+      var n = pot[Math.floor(Math.random() * pot.length)];
+      toon(n, 'voorkant').then(function () {
+        var s = plek.offsetWidth / kaartKnop.offsetWidth;
+        kaartKnop.classList.remove('uit');
+        kaartKnop.style.transition = 'none';
+        kaartKnop.style.transform = 'translate(' + plek._x + 'px,' + plek._y + 'px) rotate(' + plek._r + 'deg) scale(' + s + ')';
+        plek.classList.add('weg');
+        mk.classList.add('gekozen');
+        kaartKnop.offsetWidth; // eerst de beginstand neerzetten, dan pas bewegen
+        kaartKnop.style.transition = rustig ? 'none' : 'transform .75s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+        kaartKnop.style.transform = '';
+        return wacht(800);
+      }).then(function () {
+        mk.classList.add('open');
+        getrokken.push(n); huidig = n; achterkant = false;
+        return wacht(900);
+      }).then(function () { bezig = false; bijwerken(); kaartKnop.focus({ preventScroll: true }); });
+    }
+    /* Terug naar de waaier, opnieuw geschud. */
+    function nogEen() {
+      if (bezig) return;
+      bezig = true;
+      kaartKnop.classList.add('uit');
+      wacht(300).then(function () {
+        mk.classList.remove('open', 'gekozen');
+        plekken.forEach(function (b) { b.classList.remove('weg'); });
+        schik(); snelheid = 0; zet();
+        huidig = null; achterkant = false; bezig = false;
+        bijwerken();
+        plekken[0].focus({ preventScroll: true });
+      });
+    }
+    /* Een eerder getrokken kaart terugzien: direct groot, voorkant boven. */
+    function bekijk(n) {
+      if (bezig) return;
+      toon(n, 'voorkant').then(function () {
+        kaartKnop.classList.remove('uit'); kaartKnop.style.transform = '';
+        mk.classList.add('gekozen', 'open');
+        huidig = n; achterkant = false; bijwerken();
+      });
+    }
+    function draaiOm() {
+      if (huidig === null || bezig) return;
+      bezig = true;
+      mk.classList.remove('open');
+      achterkant = !achterkant;
+      setTimeout(function () {
+        toon(huidig, achterkant ? 'achterkant' : 'voorkant').then(function () {
+          mk.classList.add('open'); bezig = false; bijwerken();
+        });
+      }, 450);
+    }
+    if (!deck.length) { mk.hidden = true; return; }
+    kaartKnop.onclick = function () { if (huidig !== null) draaiOm(); };
+    nog.onclick = nogEen; draai.onclick = draaiOm;
+    /* Binnengekomen via een gedeelde link (?kaart=7): laat die kaart meteen zien, als hij al verschenen is. */
+    var gevraagd = /[?&]kaart=(\d+)/.exec(location.search);
+    if (gevraagd && deck.indexOf(+gevraagd[1]) >= 0) {
+      var g = +gevraagd[1];
+      getrokken.push(g); bekijk(g);
+    }
+    deck.forEach(function (n) { laad(beeld(n, 'voorkant')); });
+  })();
+
+  (function(w, d, t, h, s, n) {
+    if (d.querySelector('script[src*="flodesk"]')) return;
+    w.FlodeskObject = n;
+    var fn = function() { (w[n].q = w[n].q || []).push(arguments); };
+    w[n] = w[n] || fn;
+    var f = d.getElementsByTagName(t)[0];
+    var v = '?v=' + Math.floor(new Date().getTime() / (120 * 1000)) * 60;
+    var sm = d.createElement(t);
+    sm.async = true; sm.type = 'module'; sm.src = h + s + '.mjs' + v;
+    f.parentNode.insertBefore(sm, f);
+    var sn = d.createElement(t);
+    sn.async = true; sn.noModule = true; sn.src = h + s + '.js' + v;
+    f.parentNode.insertBefore(sn, f);
+  })(window, document, 'script', 'https://assets.flodesk.com', '/universal', 'fd');
+  window.fd('form', {
+    formId: '6b06bf295664e35698254918',
+    containerEl: '#fd-form-6b06bf295664e35698254918'
+  });
+</script>
+</body>
+</html>

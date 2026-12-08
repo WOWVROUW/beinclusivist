@@ -1,0 +1,6 @@
+# Originele foto's met locatiegegevens nooit publiceren; webversies staan in assets/
+/Foto *.jpg
+*.url
+/ChatGPT Image *.png
+/*.PNG
+/*.png
