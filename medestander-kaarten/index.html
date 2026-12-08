@@ -68,12 +68,12 @@
   .hoe li{padding:10px 0;border-bottom:1px solid rgba(36,20,28,.12)}
   .hoe li strong{font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.04em;display:block}
 
-  .ringen ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:ring}
+  .ringen ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px;counter-reset:ring}
   .ringen li{counter-increment:ring;background:var(--oranje);color:var(--wit);border-radius:18px;padding:24px 20px;min-height:150px;
-    display:flex;flex-direction:column;justify-content:space-between}
+    display:flex;flex-direction:column;justify-content:flex-start}
   .ringen li::before{content:"Ring " counter(ring);font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
-  .ringen li span{font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase}
-  .ringen li small{font-size:15px;opacity:.9}
+  .ringen li span{font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;margin-top:10px}
+  .ringen li small{font-size:16px;line-height:1.45;opacity:.95;margin-top:12px}
 
   .trek{background:var(--zacht);text-align:center;overflow:hidden}
   .trek p{max-width:34em;margin:0 auto}
@@ -147,7 +147,6 @@
     .hero .wrap,.hoe .grid{grid-template-columns:1fr}
     .hero{padding:68px 0}
     .hero .wrap{padding:28px 22px 36px;width:100%}
-    .ringen ol{grid-template-columns:1fr 1fr}
   }
   @media (max-width:460px){ .ringen ol{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
@@ -203,12 +202,12 @@
   <section class="ringen" aria-labelledby="ringen">
     <div class="wrap">
       <h2 id="ringen">Vier ringen</h2>
-      <p>De kaarten beginnen bij jou en gaan steeds een ring verder naar buiten.</p>
+      <p>De kaarten beginnen bij jou en gaan steeds een ring verder naar buiten. Met elke ring wordt je invloed anders.</p>
       <ol>
-        <li><span>Jijzelf</span><small>kaart 1 t/m 4</small></li>
-        <li><span>Je vrienden en mannen om je heen</span><small>kaart 5 t/m 8</small></li>
-        <li><span>Thuis</span><small>kaart 9 t/m 12</small></li>
-        <li><span>Werk en buiten</span><small>kaart 13 t/m 16</small></li>
+        <li><span>Jijzelf</span><small>Je invloed begint bij jezelf. Je onderzoekt wat je over vrouwen en mannelijkheid hebt meegekregen, je gelooft haar en je noemt wie het doet. Je voelt je niet schuldig of beschaamd omdat je een man bent. Je neemt verantwoordelijkheid voor hoe je je verhoudt tot vrouwen en meisjes. Wat voor man wil je zijn?</small></li>
+        <li><span>Je vrienden en mannen om je heen</span><small>Mannen luisteren naar mannen. Je lacht niet mee, je laat het niet passeren en je begint het gesprek, ook online. Je spreekt je vrienden aan als iemand die zelf ook nog leert. Je nodigt ze uit en geeft hen de kans ook een spiegel voor jou te zijn. Jullie dagen elkaar uit om het beter te doen.</small></li>
+        <li><span>Thuis</span><small>Thuis geef je door wat jij anders wilt doen dan je zelf hebt meegekregen. Je kinderen en kleinkinderen krijgen iets anders mee dan jij. Je praat met je zoon over respect, je laat zien dat iets je raakt en je laat de vrouwen en meisjes in je leven weten dat ze bij jou terechtkunnen. Zo leef je voor welke man jij wilt zijn.</small></li>
+        <li><span>Werk en buiten</span><small>In deze ring veroorzaken jouw acties een ripple-effect. Andere mannen doen mee, omdat jij het voordoet. Je stapt erop af als een vrouw op straat wordt lastiggevallen, je meldt wat je op je werk ziet en je gebruikt je positie, in je team of je partij, om proactief te kijken hoe jullie geweld tegen vrouwen en meisjes kunnen verminderen. Iedereen kan leiden, vanuit elke positie. Jij zet de norm en nodigt andere mannen uit om mee te doen.</small></li>
       </ol>
     </div>
   </section>
